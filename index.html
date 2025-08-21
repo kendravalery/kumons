@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kendra's Lofi Vinyl</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+ body {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  color: #fff;
+  text-align: center;
+  background: #c2e9fb; /* warna solid saja */
+  overflow: hidden;
+}
+
+  /* Background bergerak awan/luffy sederhana */
+  .moving-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: url('awan-putih-lucu-dalam-pola-mulus-langit-biru-tekstur-untuk-wallpaper-kain-bungkus-latar.jpg') repeat-x;
+  background-size: auto 100%;
+  animation: moveBg 60s linear infinite;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+  @keyframes moveBg {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  header {
+    padding: 40px  ;
+  }
+
+  header h1 {
+    font-size: 3em;
+  }
+
+  .vinyl {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    margin: 40px auto;
+    border: 4px solid #fff;
+    position: relative;
+  }
+
+  .vinyl img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.5s linear;
+  }
+
+  .vinyl.playing img {
+    animation: spin 5s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+  }
+</style>
+</head>
+<body>
+
+<div class="moving-background"></div>
+
+<header>
+  <h1>kumon Lofi Vinyl</h1>
+  
+</header>
+
+<div class="vinyl" data-audio="y2mate.com - Kumon  We Will Shine  Lofi Remix by LoFIndo .mp3">
+  <img src="pngtree-vinyl-records-png-image_6629914.png" alt="Vinyl">
+</div>
+<script>
+  const vinyl = document.querySelector('.vinyl');
+  let audio = new Audio(vinyl.dataset.audio);
+  let isPlaying = false;
+
+  vinyl.addEventListener('click', () => {
+    if (!isPlaying) {
+      audio.play();
+      vinyl.classList.add('playing');
+      isPlaying = true;
+    } else {
+      audio.pause();
+      audio.currentTime = 0; // reset ke awal
+      vinyl.classList.remove('playing');
+      isPlaying = false;
+    }
+  });
+</script>
+
+</body>
+</html>
